@@ -1,7 +1,15 @@
 import { assignTracks, type SharedRecording } from './wav';
 
 async function download(url: string, signal: AbortSignal) {
-  const response = await fetch(url, { signal, mode: 'same-origin', cache: 'no-store' });
+  const response = await fetch(url, {
+    signal,
+    mode: 'same-origin',
+    cache: 'no-store',
+    headers: { 'X-Audio-Lab': 'playback' },
+    redirect: 'manual',
+  });
+  if (response.type === 'opaqueredirect') throw new Error('Tu sesión venció. Recargá esta página para volver a ingresar.');
+  if (response.status === 429) throw new Error('Hubo demasiados pedidos de audio. Esperá un minuto y volvé a intentar.');
   if (!response.ok || response.redirected || response.headers.get('content-type')?.includes('text/html')) {
     throw new Error(
       [401, 403].includes(response.status) || response.redirected

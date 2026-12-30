@@ -24,6 +24,12 @@ Shot L/R son los únicos ambientes. Item y MC 3/4 llegan por gigaACE según la V
 - La asignación usa los nombres de las pistas. Hay **47 entradas con audio**. Item, HS y MC 1–4 quedan en silencio. MIX L/R sirve de referencia y TODO queda sin asignar.
 - En la computadora de desarrollo, Monitores abre la sesión automáticamente. La caché local evita descargar bloques repetidos. El [README](README.md#multitrack-fijo-de-monitores) explica cómo configurarla. Git no incluye la grabación, las credenciales ni los ajustes locales.
 
+## Publicación y acceso
+
+- El [simulador público](https://audio-playground-ten.vercel.app/) se despliega en Vercel desde GitHub. En Monitores, **Multitrack del equipo** abre el [acceso privado](https://audio-lab-stream.josejaramillo098.workers.dev/monitores).
+- Cloudflare Access usa códigos por correo. Por ahora hay una sola cuenta habilitada, la del titular. El Worker comprueba el correo en cada pedido. R2 sigue privado. Ver [administración de acceso](README.md#acceso-individual-desde-internet).
+- Antes de sumar al equipo, comprobar la reproducción con la cuenta titular en Internet y el cierre de sesión. Verificamos la redirección al login sin sesión y probamos la reproducción con una identidad simulada en local. Queda pendiente la prueba con un código real.
+
 ## Próxima sesión de trabajo
 
 1. Conseguir una copia del Show File de **Monitores**, aunque sea de otra reunión. Identificar la versión de firmware, la fecha y la escena de referencia. Trabajar sobre una copia fuera del repositorio. Si el formato no permite leerlo directamente, revisar la configuración con dLive Director o con capturas de la consola.
@@ -36,4 +42,4 @@ Quedan para más adelante Sidefill, Shout, GreenRoom, FOH y sus DCA, la integrac
 
 ## Verificación de esta versión
 
-Desde la raíz del proyecto, con Node.js 24 y las dependencias instaladas, ejecutar `npm run build` y `node --test tests/mon.test.mjs`. Esta versión tiene 27 pruebas de Monitores. Para revisar la interfaz, ejecutar `npm run dev` y abrir `/#/mon` y `/#/rf` en la dirección que indique Vite.
+Desde la raíz del proyecto, con Node.js 24, ejecutar `npm ci`, `npm ci --prefix worker`, `npm run build` y `node --test tests/mon.test.mjs tests/stream.test.mjs`. Esta versión tiene 27 pruebas de Monitores y 4 del servicio privado. Para revisar la interfaz, ejecutar `npm run dev` y abrir `/#/mon` y `/#/rf` en la dirección que indique Vite.

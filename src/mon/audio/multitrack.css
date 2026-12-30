@@ -102,3 +102,14 @@
   white-space: nowrap;
   color: #e0ebfa;
 }
+
+.mt a.mt-account {
+  color: #a4e8d2;
+  font-weight: 600;
+  padding: 5px 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mt a.mt-account:hover {
+  color: white;
+}

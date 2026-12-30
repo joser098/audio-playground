@@ -42,7 +42,10 @@ function localSession(folder: string, cli?: string): Plugin {
         !host ||
         !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host) ||
         !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(ip ?? '') ||
-        (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin') ||
+        req.headers['sec-fetch-site'] !== 'same-origin' ||
+        req.headers['sec-fetch-dest'] !== 'empty' ||
+        req.headers['x-audio-lab'] !== 'playback' ||
+        req.headers.range !== undefined ||
         (req.headers.origin && !['http://' + host, 'https://' + host].includes(req.headers.origin)) ||
         req.method !== 'GET' ||
         !/^(manifest\.json|(?:0|[1-9]\d{0,2})\.bin)$/.test(filename)

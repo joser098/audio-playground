@@ -7,7 +7,16 @@ import { LocalMixer, listeningBus } from './LocalMixer';
 import { openRecording, type Recording } from './wav';
 import './multitrack.css';
 
-const teamSession = import.meta.env.TEAM_SESSION;
+const privateOrigin = 'https://audio-lab-stream.josejaramillo098.workers.dev';
+const privatePlayer = location.origin === privateOrigin;
+const teamSession = import.meta.env.TEAM_SESSION || privatePlayer;
+function SignOut() {
+  return privatePlayer ? (
+    <a className="mt-account" href="/cdn-cgi/access/logout">
+      Cerrar sesión
+    </a>
+  ) : null;
+}
 const clock = (seconds: number) => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
 interface Props {
   meterSource: MutableRefObject<(() => InputReading[]) | null>;
@@ -155,7 +164,13 @@ export function Multitrack({ meterSource, paused, explore }: Props) {
           <button disabled={loading} onClick={() => picker.current?.click()}>
             Abrir carpeta WAV
           </button>
-          {!teamSession && <span>Reproducción local · Elegí la carpeta Media de tu grabación.</span>}
+          {!teamSession && (
+            <a className="mt-account" href={privateOrigin + '/monitores'} target="_blank" rel="noopener noreferrer">
+              Multitrack del equipo ↗
+            </a>
+          )}
+          {!teamSession && <span>Ingresá con tu correo autorizado para escuchar la reunión.</span>}
+          <SignOut />
         </div>
       ) : (
         <>
@@ -235,6 +250,7 @@ export function Multitrack({ meterSource, paused, explore }: Props) {
             >
               ↻ Bucle
             </button>
+            <SignOut />
             <button aria-label="Cerrar multitrack" onClick={unload}>
               ×
             </button>

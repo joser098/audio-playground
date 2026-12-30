@@ -5,6 +5,8 @@ Ya se pueden usar **RF** y **Monitores** en computadora. FOH, Stage y Bump In/Ou
 
 **[Dónde quedamos y qué falta](ESTADO.md)** · Monitores V11, multitrack y próximos pasos con el Show File.
 
+[Simulador en Vercel](https://audio-playground-ten.vercel.app/) · [Monitores con acceso por correo](https://audio-lab-stream.josejaramillo098.workers.dev/monitores)
+
 ## Cómo correrlo
 
 ```bash
@@ -40,7 +42,16 @@ En esta computadora, **Explorar** carga el índice de la reunión automáticamen
 - La caché de desarrollo está en `%LOCALAPPDATA%/AudioLab/multitrack-v1`. Si falta un archivo se recupera del bucket privado `audio-lab-multitrack`, prefijo `v1/`, con la sesión de Wrangler del servidor local. Si la sesión venció, ejecutá `npx wrangler login` con la cuenta autorizada.
 - En `.env.development.local`, `AUDIO_LAB_SESSION` apunta al directorio de caché y `AUDIO_LAB_R2_CLI` al archivo `bin/wrangler.js` de Wrangler. Ambos son ajustes del servidor. La carpeta se sirve solo en localhost. La compilación de producción normal excluye la grabación y las credenciales.
 - Para regenerar la copia, instalá `numpy` y `soundfile==0.14.0` en Python y ejecutá `python scripts/prepare-multitrack.py "ruta/Media" "nueva-carpeta"`. Usá una carpeta nueva fuera del repositorio. El proceso genera el índice al terminar. La conversión por sí sola no publica archivos.
-- La futura versión en línea necesitará un servicio autenticado en el mismo origen que sirva `./multitrack/manifest.json` y los archivos `./multitrack/N.bin` de R2. Con ese servicio configurado, `AUDIO_LAB_TEAM=1` activa el reproductor compartido al compilar. Mantené el bucket privado.
+
+### Acceso individual desde Internet
+
+En Vercel, entrá a **Monitores → Multitrack del equipo**. Se abre la versión privada. Usá el correo habilitado y el código de un solo uso enviado por Cloudflare Access. La sesión dura cuatro horas. Si compartís la computadora, usá **Cerrar sesión** al terminar.
+
+El Worker `audio-lab-stream` usa la interfaz de Vercel y obtiene el audio de R2 bajo el mismo origen privado. Para cada pedido comprueba la identidad de Access y la lista de correos del servidor. Limita la frecuencia de lectura y rechaza navegación directa y pedidos de rango. La app recibe bloques de cuatro segundos con las señales Opus. Una persona con permiso para escuchar puede capturar el audio en su dispositivo.
+
+Para administrar el acceso, actualizá tanto la política de la aplicación **Audio Lab - Monitores** en Cloudflare Access como el secreto `ALLOWED_EMAILS` del Worker, con los correos separados por comas. Los secretos `ISSUER` y `AUDIENCE` corresponden a la organización y a la aplicación de Access. No guardes valores en Git ni en variables del cliente. La [guía de Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) explica la protección del dominio.
+
+El frontend se actualiza desde GitHub en Vercel. Si cambiás el Worker, instalá sus dependencias con `npm ci --prefix worker` y publicalo por separado con `npx wrangler deploy -c worker/wrangler.jsonc`. Las pruebas del Worker se ejecutan con `node --test tests/stream.test.mjs`. La caché de desarrollo se sirve únicamente en esta computadora y no usa el inicio de sesión remoto.
 
 ### Multitrack local
 
