@@ -9,7 +9,7 @@ export interface Team {
 export const TEAMS: Team[] = [
   { id: 'rf', name: 'RF', icon: '📡', desc: 'Microfonía inalámbrica e in-ears: receptores, bodypacks, frecuencias, SYNC.', ready: true },
   { id: 'foh', name: 'FOH', icon: '🎛️', desc: 'Consola de sala: ganancia, ecualización, dinámica, mezcla.', ready: false },
-  { id: 'mon', name: 'Monitores', icon: '🎧', desc: 'Mezclas de escenario, in-ears, comunicación con la banda.', ready: false },
+  { id: 'mon', name: 'Monitores', icon: '🎧', desc: 'dLive S5000, DM0 (Dante 128×128 + gigaACE), 2× DX012 en cascada y mezclas de in-ears.', ready: true },
   { id: 'stage', name: 'Stage', icon: '🎤', desc: 'Patch, cableado, cajas directas, microfoneo de instrumentos.', ready: false },
   { id: 'bump', name: 'Bump In / Out', icon: '📦', desc: 'Montaje y desmontaje: orden, checklist, cuidado del equipo.', ready: false },
 ];

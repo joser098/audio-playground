@@ -1,0 +1,603 @@
+/* ============================== dLive Authentic Hardware Styles ============================== */
+
+/* Encoders rotativos Harmony UI / S5000 */
+.ah-rot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.ah-rot-lbl {
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: #9fb0c4;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.ah-rot {
+  position: relative;
+  cursor: ns-resize;
+  touch-action: none;
+  border-radius: 50%;
+  outline: none;
+}
+.ah-rot:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.ah-rot-cap {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #4b5463, #171b22 72%);
+  border: 1px solid #0a0d12;
+  box-shadow:
+    0 2px 4px #000b,
+    inset 0 1px 0 #ffffff22;
+}
+.ah-rot-cap i {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  border-radius: 1px;
+}
+.ah-rot-val {
+  font-size: 8.5px;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================== RACK HARDWARE FIEL AL MANUAL (DM0 + DX012) ============================== */
+.mr-wrap {
+  position: relative;
+  background: radial-gradient(ellipse at top, #181d26, #0d1016);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.mr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.6fr) minmax(190px, 1fr);
+  gap: 14px;
+  margin-top: 12px;
+  position: relative;
+  z-index: 2;
+}
+.mr-rack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mr-ext {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mr-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.mr-badge.ok {
+  background: #12301c;
+  color: #86efac;
+  border: 1px solid #2e6b3e;
+}
+.mr-badge.warn {
+  background: #3b2d10;
+  color: #fcd34d;
+  border: 1px solid #7c5c19;
+}
+.mr-badge.bad {
+  background: #45191b;
+  color: #fca5a5;
+  border: 1px solid #8f3030;
+}
+.mr-select {
+  background: #11161f;
+  border: 1px solid #334155;
+  color: var(--text);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: 10.5px;
+}
+
+/* Unidades rack 19" con orejas y tornillos */
+.hw-unit {
+  display: flex;
+  background: #171a1f;
+  border: 1px solid #090b0e;
+  border-radius: 3px;
+  box-shadow: 0 6px 16px #000a;
+  overflow: hidden;
+}
+.hw-ear {
+  width: 14px;
+  flex: none;
+  background: linear-gradient(90deg, #252930, #3a404a 55%, #1e2127);
+  position: relative;
+}
+.hw-ear::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 8px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 4px;
+  background: #0a0c0e;
+}
+.hw-face {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: linear-gradient(#262a31, #191c21);
+  flex-wrap: wrap;
+}
+.hw-plate-title b {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #eef2f6;
+}
+.hw-plate-title span {
+  font-size: 9px;
+  color: #8b98a8;
+}
+.hw-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 7px;
+  border: 1px solid #3c434e;
+  border-radius: 4px;
+  background: #14171c;
+}
+.hw-box small {
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  color: #9aa6b5;
+  font-weight: 700;
+}
+.hw-jrow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Conectores físicos EtherCon / RJ45 / BNC */
+.mr-hwjack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: 0;
+  padding: 2px;
+  position: relative;
+  z-index: 3;
+  min-width: 36px;
+}
+.mr-hwjack span {
+  font-size: 7.5px;
+  color: #b7c2d0;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.hw-ethercon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0d1015 48%, #525965 52%, #2a2e35 72%);
+  border: 2px solid #8a929e;
+  display: grid;
+  place-items: center;
+}
+.hw-ethercon i {
+  width: 10px;
+  height: 9px;
+  border-radius: 1px;
+  background: #07080a;
+  border: 1px solid var(--ec, #999);
+}
+.hw-ethercon.used {
+  border-color: var(--ec);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ec) 70%, transparent);
+}
+.hw-ethercon.used i {
+  background: var(--ec);
+}
+.hw-rj45 {
+  width: 22px;
+  height: 17px;
+  border-radius: 2px;
+  background: #0b0d10;
+  border: 2px solid #8b939e;
+  display: grid;
+  place-items: center;
+}
+.hw-rj45 i {
+  width: 10px;
+  height: 5px;
+  background: #333;
+  margin-top: 4px;
+}
+.hw-rj45.used {
+  border-color: #3fb950;
+  box-shadow: 0 0 8px #3fb95088;
+}
+.hw-rj45.used i {
+  background: #3fb950;
+}
+.hw-bnc {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #cbd5e1;
+  background: radial-gradient(#d9a400 20%, #111 26%, #555 60%);
+  display: block;
+}
+.hw-bnc.used {
+  border-color: #facc15;
+  box-shadow: 0 0 8px #facc1588;
+}
+.mr-hwjack.pick span,
+.mr-hwjack.pick > span:first-child {
+  filter: drop-shadow(0 0 6px #facc15);
+}
+.mr-hwjack.compat > span:first-child {
+  box-shadow:
+    0 0 0 3px #22c55e,
+    0 0 10px #22c55e;
+}
+.mr-hwjack.incompat {
+  opacity: 0.3;
+}
+.mr-hwjack.hi > span:first-child {
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.hw-iec {
+  background: #14171c;
+  border: 1px solid #353c48;
+  border-radius: 4px;
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.hw-iec-sock {
+  width: 26px;
+  height: 18px;
+  background: #090b0d;
+  border: 2px solid #525965;
+  border-radius: 2px 2px 7px 7px;
+  position: relative;
+}
+.hw-iec-sock::before {
+  content: '';
+  position: absolute;
+  inset: 4px 5px;
+  border-left: 2px solid #555;
+  border-right: 2px solid #555;
+}
+.hw-iec small {
+  font-size: 7px;
+  font-weight: 800;
+  color: #8b98a8;
+}
+.hw-iec.on {
+  border-color: #22c55e88;
+}
+.hw-iec.on small {
+  color: #4ade80;
+}
+/* ============================== I/O CROSSPOINT MATRIX (dLive Firmware Style) ============================== */
+.dl-io-screen {
+  background: #0d1117;
+  border: 2px solid #2b3440;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.dl-io-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #1a202c;
+  border-bottom: 1px solid #2d3748;
+}
+.dl-io-tabs {
+  flex-wrap: wrap;
+  display: flex;
+  gap: 4px;
+}
+.dl-io-tabs button {
+  background: #252d3b;
+  border: 1px solid #374151;
+  color: #cbd5e1;
+  border-radius: 5px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.dl-io-tabs button.act {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #051321;
+}
+.dl-io-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dl-xgrid-wrap {
+  overflow: auto;
+  max-height: 640px;
+}
+.dl-xgrid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.dl-xgrid th,
+.dl-xgrid td {
+  border: 1px solid #1e2733;
+  text-align: center;
+}
+.dl-xgrid thead th {
+  position: sticky;
+  top: 0;
+  background: #161d29;
+  padding: 6px 4px;
+  z-index: 2;
+  min-width: 58px;
+}
+.dl-xgrid thead th.corner {
+  text-align: left;
+  padding-left: 10px;
+  min-width: 148px;
+  font-size: 9px;
+  color: #8b9bb0;
+  z-index: 3;
+  left: 0;
+}
+.dl-xgrid thead th.hi {
+  background: #1e3a5f;
+}
+.dl-xgrid thead th.aes {
+  border-bottom: 2px solid #f59e0b;
+}
+.dl-xgrid thead th b {
+  display: block;
+  font-size: 11px;
+  font-family: Consolas, monospace;
+  color: #e2e8f0;
+}
+.dl-xgrid thead th small {
+  display: block;
+  font-size: 8px;
+  color: #6ee7b7;
+  font-weight: 700;
+}
+.dl-xgrid thead th.aes small {
+  color: #fbbf24;
+}
+.dl-xgrid thead th em {
+  display: block;
+  font-style: normal;
+  font-size: 8.5px;
+  color: #8b9bb0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 62px;
+  margin: 1px auto 0;
+}
+.dl-xgrid th.rhead {
+  position: sticky;
+  left: 0;
+  background: #141a24;
+  text-align: left;
+  padding: 4px 10px;
+  border-left: 3px solid #38bdf8;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 148px;
+}
+.dl-xgrid th.rhead span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.dl-xmeter {
+  height: 3px;
+  width: 100%;
+  background: #0a0d12;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.dl-xmeter i {
+  display: block;
+  height: 100%;
+  background: #22c55e;
+  transition: width 0.12s linear;
+}
+.dl-xgrid tr.rhi td {
+  background: #162233;
+}
+.dl-xgrid td.chi {
+  background: #162233;
+}
+.dl-xgrid td {
+  height: 30px;
+  cursor: pointer;
+  background: #0e131a;
+  transition: background 0.1s;
+}
+.dl-xgrid td:hover {
+  background: #1f334d;
+}
+.dl-xgrid td.on {
+  background: #12281d;
+}
+.dl-xgrid td.warn {
+  background: #33240d;
+}
+.dl-dot {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55eaa;
+}
+.dl-dot.warn {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0baa;
+}
+
+.mon-lab:not(.wide) {
+  grid-template-columns: 266px minmax(0, 1fr) 276px;
+}
+.mon-lab .panel {
+  padding: 12px;
+}
+.mon-lab .col-btns button {
+  font-size: 14px;
+}
+.mon-lab .log {
+  max-height: 126px;
+}
+@media (max-width: 1750px) {
+  .mon-lab:not(.wide) {
+    grid-template-columns: 258px minmax(0, 1fr);
+  }
+  .mon-lab:not(.wide) > .side:first-child {
+    grid-row: 1 / 3;
+  }
+  .mon-lab:not(.wide) > .side:last-child {
+    position: static;
+    max-height: none;
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+  }
+  .mon-lab .ctl-info {
+    height: 216px;
+    overflow: auto;
+  }
+}
+.mon-lab .center2 {
+  overflow: auto;
+}
+.mon-lab .mr-wrap {
+  min-width: 900px;
+  padding: 10px;
+  container-type: inline-size;
+}
+.mr-wrap .mr-grid {
+  grid-template-columns: minmax(0, 1fr) 176px;
+  gap: 12px;
+}
+.mr-wrap svg.cables {
+  z-index: 3;
+}
+.mr-wrap svg.cables path {
+  stroke-width: 3px;
+  opacity: 0.48;
+  filter: drop-shadow(1px 2px 1px black);
+}
+.mr-wrap svg.cables path.dim {
+  opacity: 0.09;
+}
+.mr-wrap svg.cables path.hi {
+  opacity: 1;
+  stroke-width: 5px;
+}
+.mr-wrap .ext {
+  padding: 14px 8px;
+  gap: 10px;
+}
+.mr-wrap .hw-plate-title span {
+  font-size: 10px;
+}
+.mr-wrap .hw-iec small,
+.mr-wrap .hw-box small,
+.mr-wrap .mr-hwjack span {
+  font-size: 9px;
+}
+.mr-wrap .hw-ethercon {
+  width: 29px;
+  height: 29px;
+  background: radial-gradient(#000 43%, #373738 46%, #161719 56%, #aaa 61%, #696971 70%);
+  box-shadow: 0 2px 3px #050505;
+}
+.mr-wrap .hw-ethercon.used i {
+  background: linear-gradient(#141518, #292b2d 65%, var(--ec) 67%);
+  width: 15px;
+  height: 13px;
+}
+.mr-wrap .hw-jrow {
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 3px;
+}
+.mr-wrap .hw-box {
+  justify-content: center;
+  padding: 4px 5px;
+}
+
+.dl-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+  gap: 4px;
+  padding: 8px;
+  max-height: 640px;
+  overflow: auto;
+}
+.dl-inputs button {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 4px 7px;
+  text-align: left;
+  align-items: center;
+  background: #192331;
+  border: 1px solid #283648;
+  border-left: 6px solid;
+  border-radius: 3px;
+  color: #e3edfa;
+  padding: 9px 8px;
+  font-size: 12px;
+}
+.dl-inputs button:hover {
+  background: #283c54;
+}
+.dl-inputs span {
+  font: 11px monospace;
+  color: #a6b5cc;
+}
+.dl-inputs small {
+  color: #9dd3ed;
+  font-size: 11px;
+}
+.dl-inputs .offline {
+  color: #ff8282;
+}
+.dl-inputs .dl-xmeter {
+  grid-column: 2/-1;
+}
